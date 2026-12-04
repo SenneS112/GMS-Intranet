@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GMS — Meldkamer</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/gms.css">
+</head>
+<body class="gms">
+  <div class="gms-top">
+    <a class="logo-gms" href="/intranet" title="Terug naar intranet"><span>GMS</span>Meldkamer</a>
+    <div class="menu"><button>Start ▾</button><div class="menu-items">
+      <button data-act="nieuw">Nieuwe melding <kbd>F2</kbd></button>
+      <button data-act="zoek">Zoek melding <kbd>F3</kbd></button>
+      <a href="/intranet">Naar intranet</a>
+      <button data-act="uitloggen">Uitloggen</button></div></div>
+    <div class="menu"><button>Incident ▾</button><div class="menu-items">
+      <button data-act="nieuw">Nieuwe melding</button>
+      <button data-act="archief">Archief</button>
+      <button data-act="voorstel">Inzetvoorstel huidige melding <kbd>F4</kbd></button></div></div>
+    <div class="menu"><button class="primair">Werkplek ▾</button><div class="menu-items">
+      <button data-act="bericht-alle">Bericht aan alle eenheden</button>
+      <button data-act="geluid">Geluid aan/uit</button>
+      <button data-act="vrijgeven">Melding sluiten (deselecteren) <kbd>Esc</kbd></button></div></div>
+    <div class="menu"><button>GIS ▾</button><div class="menu-items">
+      <button data-act="gis-groot">Kaart groter/kleiner</button>
+      <button data-act="gis-melding">Centreer op melding</button>
+      <a href="/kaart" target="_blank">Live kaart in nieuw venster</a></div></div>
+    <div class="menu"><button>Help ▾</button><div class="menu-items">
+      <button data-act="help">Sneltoetsen en werkwijze</button></div></div>
+    <div class="rechts">
+      <button class="alarm-knop" id="alarm-aanvraag" hidden title="Roepnummeraanvragen">📟 <span></span></button>
+      <span title="Verbinding met de FiveM-server"><span class="lamp" id="fivem-lamp"></span> FiveM</span>
+      <span id="wie"></span>
+      <span id="klok">--:--:--</span>
+    </div>
+  </div>
+  <div class="verbinding-weg" id="verbinding-weg">Verbinding met de server verbroken — opnieuw verbinden…</div>
+
+  <div class="gms-grid">
+    <div class="kol">
+      <div class="paneel" style="flex:.4">
+        <div class="paneel-kop">Centralisten in dienst <span class="teller" id="n-centralisten">0</span></div>
+        <div class="paneel-body" id="centralisten"></div>
+      </div>
+      <div class="paneel" style="flex:1.1">
+        <div class="paneel-kop" style="background:#12284a">Inmeldingen &amp; berichten eenheden <span class="teller" id="n-inbox">0</span></div>
+        <div class="paneel-body" id="inbox"></div>
+      </div>
+      <div class="paneel" style="flex:1.2">
+        <div class="paneel-kop rood">Lopende incidenten <span class="teller" id="n-lopend">0</span></div>
+        <div class="paneel-body"><table><thead><tr><th>Nr</th><th>Prio</th><th>Classificatie</th><th>Locatie</th><th>Eh</th><th>Tijd</th></tr></thead><tbody id="t-lopend"></tbody></table></div>
+      </div>
+      <div class="paneel" style="flex:.8">
+        <div class="paneel-kop oranje">Openstaande incidenten <span class="teller" id="n-open">0</span></div>
+        <div class="paneel-body"><table><thead><tr><th>Nr</th><th>Prio</th><th>Classificatie</th><th>Locatie</th><th>Tijd</th></tr></thead><tbody id="t-open"></tbody></table></div>
+      </div>
+      <div class="paneel" style="flex:.8">
+        <div class="paneel-kop paars">Meldingen in behandeling (112) <span class="teller" id="n-nieuw">0</span></div>
+        <div class="paneel-body"><table><thead><tr><th>Tijd</th><th>Melder</th><th>Locatie</th><th>Actie</th></tr></thead><tbody id="t-nieuw"></tbody></table></div>
+      </div>
+    </div>
+
+    <div class="kol">
+      <div class="paneel" style="flex:1">
+        <div class="paneel-kop grijs">Eenheden in dienst
+          <select class="mini" id="filter-dienst" style="margin-left:10px;text-transform:none"><option value="">Alle diensten</option></select>
+          <span class="teller" id="n-eenheden" style="background:#12284a;color:#fff">0</span></div>
+        <div class="paneel-body"><table><thead><tr><th>Roepnaam</th><th>Status</th><th>Sinds</th><th>Melding</th><th>Soort</th><th>Dienst</th><th>Locatie</th><th>Gespreksgroep</th><th>Acties</th></tr></thead><tbody id="t-eenheden"></tbody></table></div>
+      </div>
+      <div class="paneel" style="flex:.42">
+        <div class="paneel-kop grijs">Gespreksgroepen (C2000) <span class="hint" style="text-transform:none;font-weight:500;margin-left:8px">Kies de groep per eenheid in de lijst, of koppel alle eenheden van een melding in één keer</span></div>
+        <div class="paneel-body" id="gespreksgroepen"></div>
+      </div>
+      <div class="paneel gis-paneel" id="gis-paneel" style="position:relative">
+        <div class="paneel-kop grijs">GIS <span style="text-transform:none;font-weight:500;margin-left:8px" class="hint">Rechtsklik op de kaart voor een nieuwe melding op die plek</span></div>
+        <div class="gis-melding">Klik op de kaart om de locatie van de melding te kiezen (Esc = annuleren)</div>
+        <div id="gis"></div>
+      </div>
+    </div>
+
+    <div class="kol">
+      <div class="paneel" style="flex:1">
+        <div class="paneel-kop" id="detail-kop">Melding</div>
+        <div class="detail" id="detail" style="flex:1"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/socket.io/socket.io.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/gms.js"></script>
+</body>
+</html>

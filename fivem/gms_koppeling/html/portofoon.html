@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Portofoon</title>
+  <link rel="stylesheet" href="portofoon.css">
+</head>
+<body>
+  <!-- Compacte weergave (zonder muisfocus) -->
+  <div id="mini" class="mini verborgen">
+    <div class="mini-led" id="mini-led"></div>
+    <div class="mini-tekst">
+      <div class="mini-groep" id="mini-groep">—</div>
+      <div class="mini-info" id="mini-info">—</div>
+    </div>
+  </div>
+
+  <!-- Pop-up bij een nieuwe melding -->
+  <div id="popup" class="popup verborgen"></div>
+
+  <!-- Meldingenscherm (F9) -->
+  <div id="mdt" class="mdt verborgen" role="dialog" aria-label="Meldingen">
+    <div class="mdt-kop"><b>Meldingen</b><span id="mdt-dienst"></span>
+      <span class="mdt-acties"><button id="mdt-ververs" title="Verversen">↻</button><button id="mdt-sluit" title="Sluiten (Esc)">✕</button></span></div>
+    <div class="mdt-lijst" id="mdt-lijst"><div class="mdt-leeg">Laden…</div></div>
+    <div class="mdt-voet">Kort overzicht · volledige informatie, kladblok en eenheden in <b>CityGIS</b> op de website</div>
+  </div>
+
+  <!-- Volledige portofoon -->
+  <div id="porto" class="porto verborgen" aria-label="Portofoon">
+    <div class="antenne"></div>
+    <div class="knop-volume" id="knop-volume" title="Volume (klik links = zachter, rechts = harder)"><i></i></div>
+    <div class="knop-kanaal" id="knop-kanaal" title="Gespreksgroep (klik links = vorige, rechts = volgende)"><i></i></div>
+    <button class="noodknop" id="noodknop" title="Noodknop — 1 seconde ingedrukt houden"><span id="nood-ring"></span></button>
+    <div class="ptt" title="Spreken: houd je radiotoets (pma-voice) ingedrukt"><span>PTT</span></div>
+    <div class="zij-knop zij-1"></div><div class="zij-knop zij-2"></div>
+
+    <div class="behuizing">
+      <div class="led" id="led"></div>
+      <div class="display" id="display">
+        <div class="d-top">
+          <span class="d-signaal"><i></i><i></i><i></i><i></i></span>
+          <span class="d-modus">TMO</span>
+          <span id="d-klok">--:--</span>
+          <span class="d-batterij"><i></i></span>
+        </div>
+        <div class="d-map" id="d-map">Limburg-Noord</div>
+        <div class="d-groep" id="d-groep">—</div>
+        <div class="d-groepnaam" id="d-groepnaam"></div>
+        <div class="d-eenheid"><span id="d-rn">—</span><span id="d-status" class="d-st">—</span></div>
+        <div class="d-regel" id="d-regel"></div>
+        <div class="d-volume" id="d-volume"></div>
+        <div class="d-soft"><span>Spraak</span><span id="d-soft-r">Groep</span></div>
+        <div class="d-uit" id="d-uit">Uitgeschakeld</div>
+      </div>
+
+      <div class="nav">
+        <button class="soft soft-l" data-actie="spraak" title="Spraakaanvraag"></button>
+        <div class="navpad">
+          <button class="nav-op" data-actie="op" title="Vorige gespreksgroep">▲</button>
+          <button class="nav-ok" data-actie="ok" title="Bevestig gespreksgroep">OK</button>
+          <button class="nav-neer" data-actie="neer" title="Volgende gespreksgroep">▼</button>
+        </div>
+        <button class="soft soft-r" data-actie="groep" title="Gespreksgroep bevestigen"></button>
+      </div>
+      <div class="belrij">
+        <button class="groen" data-actie="spraak" title="Spraakaanvraag">&#9990;</button>
+        <button class="rood" data-actie="aanuit" title="Aan/uit (ingedrukt houden)">&#9211;</button>
+      </div>
+      <div class="keypad" id="keypad"></div>
+      <div class="grille"></div>
+      <div class="merk">C2000 · TETRA</div>
+    </div>
+    <div class="hint">1 vrij · 2 AR · 3 TP · 4 NB · 5 VV · 6/7 spraak · 0 nood · Esc</div>
+  </div>
+  <script src="portofoon.js"></script>
+</body>
+</html>

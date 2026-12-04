@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CityGIS</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/citygis.css">
+</head>
+<body class="cg nacht">
+  <header class="cg-top">
+    <a class="cg-logo" href="/intranet" title="Terug naar intranet"><span class="cg-mark">◈</span>City<b>GIS</b></a>
+    <div class="cg-eenheid" id="cg-eenheid"></div>
+    <div class="cg-rechts">
+      <span class="cg-lamp" id="lamp-net" title="Verbinding met de meldkamer"><i></i>Meldkamer</span>
+      <span class="cg-lamp" id="lamp-game" title="In-game ingelogd"><i></i>In-game</span>
+      <button class="cg-knop-klein" id="dagnacht" title="Dag/nacht">☾</button>
+      <span id="cg-klok">--:--</span>
+    </div>
+  </header>
+  <main id="cg-main"><div class="cg-laden">CityGIS starten…</div></main>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/socket.io/socket.io.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/citygis.js"></script>
+</body>
+</html>

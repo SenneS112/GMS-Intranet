@@ -1,0 +1,17 @@
+# Afhankelijkheden (installeer met: npm install)
+node_modules/
+
+# Gegevens en geheimen van jouw eigen server, nooit delen
+web/data/
+web/config.json
+*.sqlite
+*.sqlite-*
+
+# Portable Node.js die start-website.bat eventueel downloadt
+.node/
+node.zip
+
+# Overig
+*.log
+.DS_Store
+Thumbs.db

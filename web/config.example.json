@@ -1,0 +1,15 @@
+{
+  "serverName": "Mijn Roleplay Server",
+  "port": 3000,
+  "publicUrl": "http://localhost:3000",
+  "fivemApiKey": "VERANDER-DIT-IN-EEN-LANGE-GEHEIME-SLEUTEL",
+  "trustProxy": false,
+  "secureCookies": false,
+  "map": {
+    "showCiviliansToEveryone": true
+  },
+  "connect": {
+    "fivem": "connect jouw.server.ip:30120",
+    "discord": "https://discord.gg/jouwserver"
+  }
+}

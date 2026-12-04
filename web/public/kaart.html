@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live kaart</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { overflow: hidden; }
+    .kaart-app { display: grid; grid-template-columns: 300px 1fr; height: 100vh; }
+    .kaart-zij { background: var(--navy); color: #c8d3e6; display: flex; flex-direction: column; min-height: 0; }
+    .kaart-zij .logo { color: #fff; padding: 16px; }
+    .kaart-zij .blok { padding: 0 14px 12px; }
+    .kaart-zij select, .kaart-zij input { color: var(--tekst); }
+    .kaart-zij h4 { color: #7f92b3; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; margin: 10px 0 6px; }
+    .kaart-lijst { overflow: auto; flex: 1; padding: 0 8px 12px; }
+    .kaart-lijst .item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .kaart-lijst .item:hover { background: rgba(255,255,255,.08); }
+    .kaart-lijst .stip { width: 10px; height: 10px; border-radius: 50%; background: var(--k); flex: none; border: 2px solid #fff; }
+    .kaart-lijst .st { margin-left: auto; font-family: Consolas, monospace; font-weight: 700; color: #ffcf4d; font-size: 12px; }
+    .kaart-lijst .inc { border-left: 3px solid #d61f1f; background: rgba(214,31,31,.12); margin-bottom: 4px; }
+    .tellers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .tellers div { background: rgba(255,255,255,.07); border-radius: 8px; padding: 6px; text-align: center; font-size: 11px; }
+    .tellers b { display: block; color: #fff; font-size: 18px; }
+    #kaart { height: 100vh; }
+    .zij-knoppen { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,.08); }
+    .kal { position: absolute; z-index: 900; top: 12px; left: 50%; transform: translateX(-50%); background: #fff; border-radius: 10px; padding: 12px 16px; box-shadow: var(--schaduw); max-width: 520px; font-size: 14px; }
+    .geen-img { position: absolute; z-index: 900; bottom: 16px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.95); border-radius: 10px; padding: 10px 16px; font-size: 13px; max-width: 560px; }
+    @media (max-width: 800px) { .kaart-app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .kaart-zij { max-height: 40vh; } #kaart { height: 60vh; } }
+  </style>
+</head>
+<body>
+  <div class="kaart-app">
+    <aside class="kaart-zij">
+      <a class="logo" href="/intranet"><span class="logo-mark">112</span><span id="naam">Live kaart</span></a>
+      <div class="blok">
+        <div class="tellers"><div><b id="t-spelers">0</b>online</div><div><b id="t-eenheden">0</b>in dienst</div><div><b id="t-meldingen">0</b>meldingen</div></div>
+        <h4>Filter</h4>
+        <select id="filter"><option value="alle">Iedereen</option><option value="dienst">Alleen hulpdiensten</option></select>
+        <input type="search" id="zoek" placeholder="Zoek speler of roepnummer" style="margin-top:6px">
+      </div>
+      <div class="kaart-lijst" id="lijst"></div>
+      <div class="zij-knoppen" id="knoppen"><a class="btn btn-licht btn-klein" href="/intranet">Intranet</a></div>
+    </aside>
+    <div style="position:relative"><div id="kaart"></div><div id="overlay"></div></div>
+  </div>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/socket.io/socket.io.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/kaart.js"></script>
+</body>
+</html>

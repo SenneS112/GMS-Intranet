@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roleplay server — Hulpdiensten</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/"><span class="logo-mark">112</span><span id="naam">Roleplay</span></a>
+    <nav id="kop-nav" style="display:flex;gap:10px"></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="lint"><span style="background:#1f4fd1">POLITIE</span><span style="background:#f2c200;color:#222">AMBULANCE</span><span style="background:#d42020">BRANDWEER</span><span style="background:#0f8a7a">HANDHAVING</span><span style="background:#f08a00;color:#222">RWS</span><span style="background:#16245c">KMAR</span><span style="background:#6a3fbf">MELDKAMER</span></div>
+      <h1>Hulpdiensten die werken <em>zoals in het echt</em>.</h1>
+      <p class="lead">Volg trainingen, solliciteer bij een dienst en werk in een meldkamer met een echt GMS. Meldingen, eenheden en routes lopen live mee met de server.</p>
+      <div class="hero-acties">
+        <a class="btn btn-oranje" id="connect-btn" href="#">▶ Verbinden met de server</a>
+        <a class="btn btn-licht" id="discord-btn" href="#" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+    <div class="auth-kaart" id="auth">
+      <div class="tabs" role="tablist">
+        <button class="actief" data-tab="login">Inloggen</button>
+        <button data-tab="register">Account aanmaken</button>
+      </div>
+      <form id="f-login">
+        <label for="l-user">Gebruikersnaam</label>
+        <input id="l-user" name="username" type="text" autocomplete="username" required>
+        <label for="l-pw">Wachtwoord</label>
+        <input id="l-pw" name="password" type="password" autocomplete="current-password" required>
+        <div class="fout" id="l-fout"></div>
+        <button class="btn" style="width:100%;justify-content:center;margin-top:6px">Inloggen</button>
+      </form>
+      <form id="f-register" hidden>
+        <label for="r-user">Gebruikersnaam</label>
+        <input id="r-user" name="username" type="text" autocomplete="username" required>
+        <label for="r-naam">Weergavenaam (IC-naam)</label>
+        <input id="r-naam" name="displayName" type="text" placeholder="Bijv. Jan de Vries">
+        <label for="r-pw">Wachtwoord (min. 8 tekens)</label>
+        <input id="r-pw" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <div class="fout" id="r-fout"></div>
+        <button class="btn" style="width:100%;justify-content:center;margin-top:6px">Account aanmaken</button>
+        <p class="hint">Na het aanmaken kun je solliciteren en je FiveM-account koppelen.</p>
+      </form>
+      <div id="ingelogd" hidden>
+        <h3 style="margin-top:4px">Welkom terug, <span id="w-naam"></span></h3>
+        <p class="hint" id="w-rol"></p>
+        <div style="display:grid;gap:8px;margin-top:12px" id="w-links"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <h2>Alles op één plek</h2>
+    <div class="features">
+      <div class="feature" style="--k:#1f4fd1"><h3>Intranet</h3><p>Nieuws, roosters, personeel en je eigen certificaten in één overzicht.</p></div>
+      <div class="feature" style="--k:#1f9d55"><h3>Trainingen</h3><p>Meld je aan voor trainingen. Instructeurs registreren aanwezigheid en certificaten.</p></div>
+      <div class="feature" style="--k:#f5a300"><h3>Solliciteren</h3><p>Solliciteer op open functies en volg de status van je sollicitatie.</p></div>
+      <div class="feature" style="--k:#6a3fbf"><h3>Handboeken</h3><p>Doorzoek procedures en werkinstructies per dienst.</p></div>
+      <div class="feature" style="--k:#d42020"><h3>GMS meldkamer</h3><p>112-meldingen, inzetvoorstellen en eenheden koppelen, live gekoppeld aan de server.</p></div>
+      <div class="feature" style="--k:#12284a"><h3>Live kaart</h3><p>Zie alle eenheden en meldingen live op de kaart, met route en aanrijtijd.</p></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">© <span id="jaar"></span> <span id="naam2"></span> — fictieve hulpdiensten voor roleplay. Bel in het echt bij nood altijd 112.</footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+  (async () => {
+    const meta = await App.loadMeta();
+    document.title = `${meta.serverName} — Hulpdiensten`;
+    for (const id of ['naam', 'naam2']) document.getElementById(id).textContent = meta.serverName;
+    document.getElementById('jaar').textContent = new Date().getFullYear();
+    const connect = meta.connect?.fivem?.replace(/^connect\s+/, '');
+    const cb = document.getElementById('connect-btn');
+    if (connect) cb.href = `fivem://connect/${connect}`; else cb.hidden = true;
+    const db = document.getElementById('discord-btn');
+    if (meta.connect?.discord) db.href = meta.connect.discord; else db.hidden = true;
+
+    const tabs = document.querySelectorAll('.tabs button');
+    tabs.forEach(b => b.onclick = () => {
+      tabs.forEach(x => x.classList.toggle('actief', x === b));
+      document.getElementById('f-login').hidden = b.dataset.tab !== 'login';
+      document.getElementById('f-register').hidden = b.dataset.tab !== 'register';
+    });
+
+    function toonIngelogd(u) {
+      document.querySelector('.tabs').hidden = true;
+      document.getElementById('f-login').hidden = true;
+      document.getElementById('f-register').hidden = true;
+      document.getElementById('ingelogd').hidden = false;
+      document.getElementById('w-naam').textContent = u.displayName;
+      document.getElementById('w-rol').textContent = u.dienst ? `${App.dienstNaam(u.dienst)} · ${u.rang || ''}` : u.rolNaam;
+      const links = [['/intranet', 'Naar het intranet', 'btn']];
+      if (App.can('gms')) links.push(['/gms', 'Open het GMS', 'btn btn-oranje']);
+      if (u.rechten.includes('citygis')) links.push(['/citygis', 'Open CityGIS', 'btn btn-oranje']);
+      links.push(['/kaart', 'Live kaart', 'btn btn-licht']);
+      document.getElementById('w-links').innerHTML = links.map(([h, t, c]) => `<a class="${c}" style="justify-content:center" href="${h}">${t}</a>`).join('') +
+        `<button class="btn btn-licht" style="justify-content:center" onclick="App.logout()">Uitloggen</button>`;
+      document.getElementById('kop-nav').innerHTML = `<a class="btn btn-licht btn-klein" href="/intranet">Intranet</a>`;
+    }
+    if (meta.user) toonIngelogd(meta.user);
+
+    async function submit(form, path, foutEl) {
+      foutEl.textContent = '';
+      try {
+        const r = await App.api(path, { body: App.formData(form) });
+        if (r.eersteGebruiker) alert('Je bent de eerste gebruiker en hebt automatisch beheerdersrechten gekregen.');
+        location.href = '/intranet';
+      } catch (e) { foutEl.textContent = e.message; }
+    }
+    document.getElementById('f-login').onsubmit = e => { e.preventDefault(); submit(e.target, '/auth/login', document.getElementById('l-fout')); };
+    document.getElementById('f-register').onsubmit = e => { e.preventDefault(); submit(e.target, '/auth/register', document.getElementById('r-fout')); };
+  })();
+  </script>
+</body>
+</html>
