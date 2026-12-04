@@ -30,7 +30,6 @@ Gemaakt voor Nederlandse roleplay-servers: politie, brandweer, ambulance, handha
 - [Live zetten (online)](#live-zetten-online)
 - [Mappenstructuur](#mappenstructuur)
 - [Problemen oplossen](#problemen-oplossen)
-- [Bronnen en credits](#bronnen-en-credits)
 
 ---
 
@@ -308,13 +307,3 @@ fivem-gms-portal/
 | Kaart staat iets verschoven | Open als beheerder de *Live kaart* en gebruik **Kaart kalibreren**. |
 
 ---
-
-## Bronnen en credits
-
-- **Kaart:** satelliettegels gebaseerd op [meesvrh/GTAV-Map-Tiles](https://github.com/meesvrh/GTAV-Map-Tiles). Het kaartmateriaal van GTA V is eigendom van Rockstar Games.
-- **Postcodes:** uit [DevBlocky/nearest-postal](https://github.com/DevBlocky/nearest-postal).
-- **Kaartweergave:** [Leaflet](https://leafletjs.com).
-- **Portofoon:** werkt samen met [pma-voice](https://github.com/AvarianKnight/pma-voice).
-- **Politiehandboek:** gebaseerd op het *Algemeen handboek Politiekorps Gelderveen* van Senne S., bijgewerkt en uitgebreid.
-
-Dit project is gemaakt voor roleplay en is op geen enkele manier verbonden aan de Nederlandse overheid, politie of andere hulpdiensten. De handboeken zijn bedoeld voor roleplay en zijn geen officiële instructies.
